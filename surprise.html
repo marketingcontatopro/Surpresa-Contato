@@ -1,0 +1,91 @@
+<html>
+<head>
+    <title>Surpresa Contato</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff5d9;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .message {
+            position: relative;
+            z-index: 10;
+            font-size: 24px;
+            color: #000;
+        }
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="message">
+        <h1>💛 Obrigado por escolher a Contato 💛</h1>
+        <p>
+            Cada cliente é especial para nós.<br>
+            Por isso, queremos te presentear com um<br>
+            <strong>cupom de 10% de desconto</strong> para a sua próxima compra.
+        </p>
+        <h2>CONTATO10</h2>
+        <p>Traga este cartão na sua próxima visita à loja.</p>
+    </div>
+    <canvas class="confetti"></canvas>
+
+    <script>
+        // Confetti effect
+        const canvas = document.querySelector('.confetti');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const colors = ['#FF5733', '#33FF57', '#3357FF', '#FFC300', '#DAF7A6'];
+
+        function createParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 4 + 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    velocityX: Math.random() * 2 - 1,
+                    velocityY: Math.random() * 3 + 2
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fillStyle = particle.color;
+                ctx.fill();
+
+                particle.x += particle.velocityX;
+                particle.y += particle.velocityY;
+
+                if (particle.y > canvas.height) particle.y = 0;
+                if (particle.x > canvas.width || particle.x < 0) particle.x = Math.random() * canvas.width;
+            });
+            requestAnimationFrame(drawParticles);
+        }
+
+        createParticles();
+        drawParticles();
+    </script>
+</body>
+</html>
